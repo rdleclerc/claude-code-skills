@@ -1,4 +1,0 @@
-diff --git a/options.py b/options.py
-@@
--LABEL = "recieve"
-+LABEL = "receive"

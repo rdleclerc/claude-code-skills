@@ -35,11 +35,11 @@ Optional fields such as `canonical_repo` are allowed only to make pointer files 
 - Use `op://...` references for secrets when a reference is needed; never echo the value.
 - Runtime-layer copies may carry more operational detail, but Git-pushed pack-layer copies stay sanitized.
 
-Secret-value detection is delegated to `scripts/lint_pack_contract.py --secret-scan`; `validate_failure_case.py` only enforces lightweight case-shape and path-sanitization heuristics.
+`validate_failure_case.py` only enforces lightweight case-shape and path-sanitization heuristics. It does not detect secret values, so check a case for them before you commit it.
 
 ## P4 Completeness Rule
 
-Every terminal failure path must require failure intake before the artifact validates. Current chokepoints are Uber run receipts, final acceptance reports, RCA artifacts, and the Gaia alert-RCA loop.
+Every terminal failure path must require failure intake. Current chokepoints are an `uberrca` report and the Gaia alert-RCA loop.
 
 Use exactly one non-empty intake field:
 
